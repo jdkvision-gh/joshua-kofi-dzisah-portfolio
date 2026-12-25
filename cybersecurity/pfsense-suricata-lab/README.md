@@ -46,3 +46,81 @@ Screenshots, configurations, test results and observations will be added as each
 Disclaimer
 
 All testing is conducted in a controlled lab environment for educational and defensive security purposes.
+
+
+1. Lab Implementation
+
+1.1 Network Environment
+
+The lab was deployed using EVE-NG to simulate a small enterprise network protected by a pfSense firewall.
+
+Component| Configuration
+Virtualization| EVE-NG
+Firewall| pfSense
+Firewall WAN| 10.10.10.76
+Firewall LAN| 192.168.100.254
+Kali Linux| 10.10.10.100
+Windows 11| 192.168.100.20
+IDS Engine| Suricata
+Detection Rules| Emerging Threats (ET) Open
+
+1.2 Network Interfaces
+
+pfSense was configured with two network interfaces:
+
+- WAN: em0
+- LAN: em1
+
+The WAN interface connects to the external testing network, while the LAN interface provides connectivity to the protected internal workstation.
+
+1.3 Firewall and Intrusion Detection Configuration
+
+The following configurations were completed:
+
+- Verified WAN and LAN interface assignments.
+- Confirmed connectivity to the pfSense WAN interface.
+- Confirmed Windows 11 connectivity to the pfSense LAN gateway.
+- Verified communication between Kali Linux and Windows 11 through pfSense.
+- Confirmed Suricata installation.
+- Configured Suricata on the LAN interface.
+- Selected IDS mode.
+- Enabled Emerging Threats (ET) Open rules.
+- Successfully updated detection rules.
+- Started the Suricata LAN monitoring service.
+
+1.4 Connectivity Validation
+
+Connectivity tests were performed to verify communication between network components.
+
+Test| Result
+Kali to pfSense WAN| Successful
+Windows 11 to pfSense LAN| Successful
+Kali to Windows 11 through pfSense| Successful
+
+1.5 Initial Security Monitoring
+
+Suricata was started on the LAN interface in IDS mode.
+
+The initial alert page was empty. After generating controlled ICMP traffic from Kali Linux to Windows 11, alerts appeared in the Suricata alert interface.
+
+The exact alert signature, classification, source and destination details, and severity will be documented after reviewing the captured alert evidence.
+
+2. Evidence and Screenshots
+
+The following evidence will be added:
+
+1. EVE-NG lab topology.
+2. pfSense WAN and LAN interface configuration.
+3. Kali and Windows connectivity tests.
+4. Suricata interface configuration.
+5. Emerging Threats rule update confirmation.
+6. Suricata service status.
+7. Suricata alert details.
+
+3. Project Status
+
+Implementation: Initial configuration completed.
+
+Validation: Network connectivity and initial alert visibility confirmed.
+
+Pending: Detailed alert analysis, additional detection tests, evidence screenshots and final recommendations.
