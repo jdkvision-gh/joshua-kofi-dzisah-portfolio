@@ -180,3 +180,35 @@ All testing was performed within the controlled EVE-NG lab environment. No exter
 - IDS visibility depends on correct interface selection and traffic flow.
 - Updating detection rules is an important part of maintaining useful security monitoring.
 - Alert analysis requires reviewing the signature, source, destination, classification, and severity rather than relying on alert counts alone.
+
+
+6. Project Architecture and Traffic Flow
+
+6.1 Architecture Overview
+
+The lab uses pfSense as the central firewall and router between the WAN and LAN networks.
+
+- WAN Network: Connects the Kali Linux testing machine.
+- pfSense Firewall: Controls and routes traffic between the two networks.
+- LAN Network: Contains the protected Windows 11 workstation.
+- Suricata IDS: Monitors traffic on the pfSense LAN interface and generates alerts when configured detection rules match observed traffic.
+
+6.2 Traffic Flow
+
+The primary testing path is:
+
+"Kali Linux → WAN Network → pfSense Firewall → LAN Network → Windows 11"
+
+Return traffic follows the reverse path through pfSense.
+
+6.3 Security Monitoring
+
+Suricata is configured in IDS mode on the LAN interface. It monitors traffic visible to that interface and uses the enabled Emerging Threats Open rules to identify potentially suspicious activity.
+
+6.4 Network Configuration Reference
+
+Component| Interface / Address
+pfSense WAN| em0 — 10.10.10.76
+pfSense LAN| em1 — 192.168.100.254
+Kali Linux| 10.10.10.100
+Windows 11| 192.168.100.20
