@@ -155,3 +155,28 @@ The exact alert signatures, classifications, source and destination addresses, a
 4.4 Safety and Scope
 
 All testing was performed within the controlled EVE-NG lab environment. No external systems were targeted.
+
+
+5. Limitations and Observations
+
+5.1 Observations
+
+- pfSense successfully routed traffic between the WAN and LAN networks.
+- Network connectivity between Kali Linux and Windows 11 was confirmed.
+- Suricata successfully started in IDS mode on the LAN interface.
+- Emerging Threats Open rules were enabled and updated successfully.
+- Alerts became visible during the initial traffic-monitoring exercise.
+
+5.2 Limitations
+
+- Detailed analysis of the captured alert signatures is still pending.
+- Additional security tests are required to evaluate detection coverage.
+- IPS mode has not yet been configured or tested.
+- Evidence screenshots and supporting configuration details will be added as the project progresses.
+
+5.3 Lessons Learned
+
+- Network segmentation and firewall routing are important foundations for security monitoring.
+- IDS visibility depends on correct interface selection and traffic flow.
+- Updating detection rules is an important part of maintaining useful security monitoring.
+- Alert analysis requires reviewing the signature, source, destination, classification, and severity rather than relying on alert counts alone.
