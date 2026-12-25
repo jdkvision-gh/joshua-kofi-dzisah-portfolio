@@ -212,3 +212,25 @@ pfSense WAN| em0 — 10.10.10.76
 pfSense LAN| em1 — 192.168.100.254
 Kali Linux| 10.10.10.100
 Windows 11| 192.168.100.20
+
+
+7. Security Recommendations
+
+Based on the initial lab implementation, the following improvements are recommended:
+
+1. Firewall Rule Hardening: Apply least-privilege firewall rules and permit only required network traffic.
+2. Network Segmentation: Separate testing systems from protected workstations using appropriate network boundaries.
+3. Continuous Monitoring: Regularly review Suricata alerts and investigate suspicious events.
+4. Detection Rule Maintenance: Keep Emerging Threats Open rules updated.
+5. Alert Analysis: Investigate alert signatures, source and destination addresses, classifications, and severity.
+6. Log Retention: Establish a process for retaining and reviewing security logs.
+7. IPS Evaluation: Consider testing Suricata IPS mode in a separate controlled exercise after validating IDS performance.
+8. Documentation: Maintain records of firewall changes, test results, security findings, and remediation activities.
+
+Future Improvements
+
+- Conduct controlled port-scanning and detection tests.
+- Evaluate additional Suricata detection rules.
+- Integrate security monitoring with a central logging platform.
+- Develop an incident investigation and response workflow.
+- Document verified findings and remediation recommendations.
