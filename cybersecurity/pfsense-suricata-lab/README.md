@@ -124,3 +124,34 @@ Implementation: Initial configuration completed.
 Validation: Network connectivity and initial alert visibility confirmed.
 
 Pending: Detailed alert analysis, additional detection tests, evidence screenshots and final recommendations.
+
+
+4. Testing Methodology
+
+Testing was conducted within an isolated EVE-NG lab environment to validate network connectivity, firewall routing, and Suricata intrusion detection.
+
+4.1 Testing Scope
+
+- Test host: Kali Linux ("10.10.10.100")
+- Protected workstation: Windows 11 ("192.168.100.20")
+- Firewall: pfSense
+- Monitoring engine: Suricata IDS
+
+4.2 Tests Performed
+
+Test| Method| Observation
+Firewall WAN connectivity| Ping from Kali to pfSense WAN| Successful
+LAN gateway connectivity| Ping from Windows 11 to pfSense LAN| Successful
+Inter-network connectivity| Ping from Kali to Windows 11| Successful
+Traffic path validation| Traceroute from Kali to Windows 11| Traffic routed through pfSense
+IDS monitoring| Generated controlled ICMP traffic| Suricata alerts appeared after testing
+
+4.3 Initial Results
+
+The tests confirmed that pfSense was routing traffic between the WAN and LAN networks. Suricata was also able to display alerts during the monitoring exercise.
+
+The exact alert signatures, classifications, source and destination addresses, and severity levels will be documented after reviewing the alert evidence.
+
+4.4 Safety and Scope
+
+All testing was performed within the controlled EVE-NG lab environment. No external systems were targeted.
